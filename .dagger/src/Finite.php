@@ -40,17 +40,19 @@ final class Finite
             ->container()
             ->from('php:'.$phpVersion)
             ->withFile('/usr/local/bin/install-php-extensions', $installPhpExtensions, 0755)
-            // No xdebug release supports PHP 8.6 yet: build it from the master branch
-            ->withExec(['install-php-extensions', 'zip', 'mbstring', '8.6' === $phpVersion ? 'xdebug/xdebug@master' : 'xdebug'])
-            ->withEnvVariable('XDEBUG_MODE', 'coverage')
+            ->withExec(['install-php-extensions', 'zip', 'mbstring', ...('8.6' === $phpVersion ? [] : ['pcov'])])
             ->withFile('/usr/bin/composer', $composer->file('/usr/bin/composer'))
             ->withWorkdir('/app')
             ->withFile('composer.json', $source->file('composer.json'))
             ->withMountedCache('/root/.composer/cache', $composerCache);
 
-        // Some dev dependencies (e.g. psalm) do not declare PHP 8.6 support yet
+        // No pcov release supports PHP 8.6 yet: build it from the develop branch
         if ('8.6' === $phpVersion) {
-            $container = $container->withEnvVariable('COMPOSER_IGNORE_PLATFORM_REQ', 'php+');
+            $container = $container
+                ->withDirectory('/usr/src/pcov', dag()->git('https://github.com/krakjoe/pcov')->branch('develop')->tree())
+                ->withWorkdir('/usr/src/pcov')
+                ->withExec(['sh', '-c', 'phpize && ./configure && make -j"$(nproc)" && make install && docker-php-ext-enable pcov'])
+                ->withWorkdir('/app');
         }
 
         if ('lowest' === $dependencyVersion) {
