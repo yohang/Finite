@@ -1,0 +1,6 @@
+name = "Finite"
+engineVersion = "v0.15.4"
+source = ".dagger"
+
+[runtime]
+  source = "php"
