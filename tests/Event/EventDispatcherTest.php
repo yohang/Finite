@@ -72,7 +72,7 @@ class EventDispatcherTest extends TestCase
             ->expects($this->once())
             ->method('__invoke')
             ->with($objectMock)
-            ->willReturnCallback(fn (Event $e) => $e->stopPropagation());
+            ->willReturnCallback(static fn (Event $e) => $e->stopPropagation());
 
         $otherListenerMock = $this->getMockBuilder(\stdClass::class)->addMethods(['__invoke'])->getMock();
         $otherListenerMock->expects($this->never())->method('__invoke')->with($objectMock);

@@ -72,7 +72,7 @@ class StateMachineTest extends TestCase
             ->expects($this->once())
             ->method('dispatch')
             ->with($this->isInstanceOf(CanTransitionEvent::class))
-            ->willReturnCallback(fn (CanTransitionEvent $event) => $event->blockTransition());
+            ->willReturnCallback(static fn (CanTransitionEvent $event) => $event->blockTransition());
 
         $stateMachine = new StateMachine($eventDispatcher);
 
@@ -90,7 +90,7 @@ class StateMachineTest extends TestCase
             ->expects($matcher)
             ->method('dispatch')
             ->willReturnCallback(
-                fn (TransitionEvent $e) => match ($matcher->numberOfInvocations()) {
+                static fn (TransitionEvent $e) => match ($matcher->numberOfInvocations()) {
                     1, 2, 3 => SimpleArticleState::PUBLISH === $e->getTransition()->getName(),
                     4, 5, 6 => SimpleArticleState::REPORT === $e->getTransition()->getName(),
                 }
@@ -127,7 +127,7 @@ class StateMachineTest extends TestCase
         $stateMachine->apply($object, SimpleArticleState::REPORT);
     }
 
-    public function testItRejectsNonStatefulObject()
+    public function testItRejectsNonStatefulObject(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectException(FiniteException::class);
@@ -142,7 +142,7 @@ class StateMachineTest extends TestCase
         );
     }
 
-    public function testItRejectsUnexistantStateClass()
+    public function testItRejectsUnexistantStateClass(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectException(FiniteException::class);

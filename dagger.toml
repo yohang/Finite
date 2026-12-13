@@ -1,0 +1,12 @@
+[modules.Finite]
+source = "."
+main = true
+
+[modules.dagger-php-sdk]
+source = "github.com/dagger/php-sdk"
+
+[sdks.php]
+module = "dagger-php-sdk"
+
+[sdks.php.scopes."."]
+is-module = true

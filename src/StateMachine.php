@@ -39,7 +39,7 @@ class StateMachine
         $transition = array_values(
             array_filter(
                 $this->extractState($object, $stateClass)::getTransitions(),
-                fn (TransitionInterface $transition) => $transition->getName() === $transitionName,
+                static fn (TransitionInterface $transition) => $transition->getName() === $transitionName,
             )
         )[0];
 
@@ -97,7 +97,7 @@ class StateMachine
     public function getStateClasses(object $object): array
     {
         return array_map(
-            fn (\ReflectionProperty $property): string => (string) $property->getType(),
+            static fn (\ReflectionProperty $property): string => (string) $property->getType(),
             $this->statePropertyExtractor->extractAll($object),
         );
     }

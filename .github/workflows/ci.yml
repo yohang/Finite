@@ -17,7 +17,7 @@ jobs:
             -   name: Call php-cs-fixer Dagger Function
                 uses: dagger/dagger-for-github@v7
                 with:
-                    version: "latest"
+                    version: "1.0.0-beta.31"
                     verb: call
                     args: php-cs-fixer --source=.
                     cloud-token: ${{ secrets.DAGGER_CLOUD_TOKEN }}
@@ -34,7 +34,7 @@ jobs:
             -   name: Call Psalm Dagger Function
                 uses: dagger/dagger-for-github@v7
                 with:
-                    version: "latest"
+                    version: "1.0.0-beta.31"
                     verb: call
                     args: psalm --source=.
                     cloud-token: ${{ secrets.DAGGER_CLOUD_TOKEN }}
@@ -43,7 +43,7 @@ jobs:
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                php-versions: [ '8.1', '8.2', '8.3', '8.4' , '8.5' ]
+                php-versions: [ '8.1', '8.2', '8.3', '8.4' , '8.5', '8.6' ]
                 dependencies-versions: [ lowest, highest ]
         name: PHPUnit test suite
         steps:
@@ -53,7 +53,7 @@ jobs:
             -   name: Call Test Dagger Function
                 uses: dagger/dagger-for-github@v7
                 with:
-                    version: "latest"
+                    version: "1.0.0-beta.31"
                     verb: call
                     args: test --source=. --php-version=${{ matrix.php-versions }} --dependency-version=${{ matrix.dependencies-versions }}
                     cloud-token: ${{ secrets.DAGGER_CLOUD_TOKEN }}
@@ -70,7 +70,7 @@ jobs:
             -   name: Call Psalm Dagger Function
                 uses: dagger/dagger-for-github@v7
                 with:
-                    version: "latest"
+                    version: "1.0.0-beta.31"
                     verb: call
                     args: infection --stryker-dashboard-api-key=${{ secrets.STRYKER_DASHBOARD_API_KEY }} --github-actions=$GITHUB_ACTIONS --github-repository=${{ github.repository }} --github-ref=${{ github.ref }}
                     cloud-token: ${{ secrets.DAGGER_CLOUD_TOKEN }}
