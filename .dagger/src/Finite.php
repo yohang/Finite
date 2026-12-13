@@ -18,7 +18,7 @@ use Dagger\Directory;
 #[Doc('Finite dagger functions')]
 final class Finite
 {
-    private const PHP_VERSIONS = ['8.1', '8.2', '8.3', '8.4', '8.5'];
+    private const PHP_VERSIONS = ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6'];
 
     #[DaggerFunction]
     #[Doc('Build test environnment')]
@@ -40,11 +40,18 @@ final class Finite
             ->container()
             ->from('php:'.$phpVersion)
             ->withFile('/usr/local/bin/install-php-extensions', $installPhpExtensions, 0755)
-            ->withExec(['install-php-extensions', 'zip', 'opcache', 'pcov'])
+            // No xdebug release supports PHP 8.6 yet: build it from the master branch
+            ->withExec(['install-php-extensions', 'zip', 'mbstring', '8.6' === $phpVersion ? 'xdebug/xdebug@master' : 'xdebug'])
+            ->withEnvVariable('XDEBUG_MODE', 'coverage')
             ->withFile('/usr/bin/composer', $composer->file('/usr/bin/composer'))
             ->withWorkdir('/app')
             ->withFile('composer.json', $source->file('composer.json'))
             ->withMountedCache('/root/.composer/cache', $composerCache);
+
+        // Some dev dependencies (e.g. psalm) do not declare PHP 8.6 support yet
+        if ('8.6' === $phpVersion) {
+            $container = $container->withEnvVariable('COMPOSER_IGNORE_PLATFORM_REQ', 'php+');
+        }
 
         if ('lowest' === $dependencyVersion) {
             $container = $container
