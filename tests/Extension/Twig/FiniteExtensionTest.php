@@ -18,7 +18,7 @@ class FiniteExtensionTest extends TestCase
         $functions = (new FiniteExtension($stateMachine))->getFunctions();
 
         $functions = array_combine(
-            array_map(fn ($function) => $function->getName(), $functions),
+            array_map(static fn ($function) => $function->getName(), $functions),
             $functions,
         );
         $this->assertArrayHasKey('finite_can', $functions);
