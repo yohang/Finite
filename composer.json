@@ -24,10 +24,10 @@
         "psr/event-dispatcher": "^1.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^10.5.40",
+        "phpunit/phpunit": "^10.5.40 || ^11.5",
         "symfony/var-dumper": ">=5.4,<9",
         "twig/twig": "^3.4",
-        "vimeo/psalm": "^6.21.4",
+        "vimeo/psalm": "^6.21.4 || ^7.38",
         "symfony/http-kernel": ">=5.4,<9",
         "symfony/framework-bundle": ">=5.4,<9",
         "symfony/event-dispatcher": ">=5.4,<9",
