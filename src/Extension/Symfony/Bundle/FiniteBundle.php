@@ -13,6 +13,12 @@ final class FiniteBundle extends Bundle
     #[\Override]
     public function registerCommands(Application $application): void
     {
+        if (method_exists($application, 'addCommand')) {
+            $application->addCommand(new DumpStateMachineCommand());
+
+            return;
+        }
+
         $application->add(new DumpStateMachineCommand());
     }
 }
